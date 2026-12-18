@@ -46,14 +46,14 @@ public class MarketWebSocketClient extends WebSocketClient {
     private record SpreadTier(BigDecimal maxTopOrder, BigDecimal minResaleSpread) {}
 
     private static final List<SpreadTier> SPREAD_TIERS = List.of(
-            new SpreadTier(new BigDecimal("1000"), new BigDecimal("1.30")),
-            new SpreadTier(new BigDecimal("1500"), new BigDecimal("1.30")),
-            new SpreadTier(new BigDecimal("3000"), new BigDecimal("1.20")),
-            new SpreadTier(new BigDecimal("5000"), new BigDecimal("1.15")),
-            new SpreadTier(new BigDecimal("7000"), new BigDecimal("1.15")),
-            new SpreadTier(new BigDecimal("10000"), new BigDecimal("1.15")),
-            new SpreadTier(new BigDecimal("15000"), new BigDecimal("1.15")),
-            new SpreadTier(null,                   new BigDecimal("1.10"))
+            new SpreadTier(new BigDecimal("1000"), new BigDecimal("1.1")),
+            new SpreadTier(new BigDecimal("1500"), new BigDecimal("1.1")),
+            new SpreadTier(new BigDecimal("3000"), new BigDecimal("1.1")),
+            new SpreadTier(new BigDecimal("5000"), new BigDecimal("1.1")),
+            new SpreadTier(new BigDecimal("7000"), new BigDecimal("1.1")),
+            new SpreadTier(new BigDecimal("10000"), new BigDecimal("1.1")),
+            new SpreadTier(new BigDecimal("15000"), new BigDecimal("1.1")),
+            new SpreadTier(null,                   new BigDecimal("1.1"))
     );
 
     private final Map<String, Long> skinCooldown = new ConcurrentHashMap<>();

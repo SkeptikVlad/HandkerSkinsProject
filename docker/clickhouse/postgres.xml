@@ -1,0 +1,12 @@
+<clickhouse>
+    <named_collections>
+        <pg_skins>
+            <host>postgres</host>
+            <port>5432</port>
+            <database>handlerskins_db</database>
+            <schema>public</schema>
+            <user>clickhouse_reader</user>
+            <password from_env="PG_READER_PASSWORD"/>
+        </pg_skins>
+    </named_collections>
+</clickhouse>

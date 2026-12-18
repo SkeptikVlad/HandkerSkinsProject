@@ -14,7 +14,7 @@ public class PriceMonitoringScheduler {
 
     private final SkinPriceService skinPriceService;
 
-    @Scheduled(initialDelay = 600000, fixedRate = 600000)
+    @Scheduled(initialDelay = 10000, fixedRate = 600000)
     public void monitorPrice() {
         try {
             skinPriceService.syncPrices();

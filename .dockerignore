@@ -1,0 +1,8 @@
+target/
+.idea/
+.git/
+logs/
+.env
+.env.*
+*.iml
+project-code.txt
