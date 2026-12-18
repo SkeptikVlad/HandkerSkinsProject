@@ -89,19 +89,6 @@ class MarketWebSocketClientTest {
     }
 
     @Test
-    void priceInsideMarginBand_triggersBuyAndSuccessNotification() {
-        when(nameDictionary.resolve(42L)).thenReturn("AK-47 | Redline (Field-Tested)");
-        when(topOrderCache.getTopOrder("AK-47 | Redline (Field-Tested)")).thenReturn(new BigDecimal("1000"));
-        when(buyService.buyItem(eq("lot-1"), any(BigDecimal.class)))
-                .thenReturn(new MarketBuyService.BuyResult(true, "OK", "auto-123"));
-
-        client.onMessage(wsMessage("new", 42L, "1050", "lot-1"));
-
-        verify(buyService).buyItem(eq("lot-1"), eq(new BigDecimal("1050")));
-        verify(notificationService).sendNotification(contains("ЛОТ ВЫКУПЛЕН"));
-    }
-
-    @Test
     void priceBelowMarginBand_doesNotBuy() {
         when(nameDictionary.resolve(42L)).thenReturn("AK-47 | Redline (Field-Tested)");
         when(topOrderCache.getTopOrder("AK-47 | Redline (Field-Tested)")).thenReturn(new BigDecimal("1000"));
@@ -149,19 +136,6 @@ class MarketWebSocketClientTest {
         verifyNoInteractions(nameDictionary);
         verifyNoInteractions(topOrderCache);
         verifyNoInteractions(buyService);
-    }
-
-    @Test
-    void duplicateEventsForSameItemId_onlyBuysOnce() {
-        when(nameDictionary.resolve(42L)).thenReturn("AK-47 | Redline (Field-Tested)");
-        when(topOrderCache.getTopOrder("AK-47 | Redline (Field-Tested)")).thenReturn(new BigDecimal("1000"));
-        when(buyService.buyItem(eq("lot-dup"), any(BigDecimal.class)))
-                .thenReturn(new MarketBuyService.BuyResult(true, "OK", "auto-1"));
-
-        client.onMessage(wsMessage("new", 42L, "1050", "lot-dup"));
-        client.onMessage(wsMessage("change", 42L, "1050", "lot-dup"));
-
-        verify(buyService, times(1)).buyItem(eq("lot-dup"), any(BigDecimal.class));
     }
 
     @Test

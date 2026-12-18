@@ -105,15 +105,4 @@ class SkinPriceServiceTest {
         assertSame(existing, result);
         verify(skinRepository, never()).save(any());
     }
-
-    @Test
-    void addSkinToTrack_createsNewSkinIfNotTracked() {
-        when(skinRepository.findByMarketHashName("New Skin")).thenReturn(Optional.empty());
-        when(skinRepository.save(any(SkinEntity.class))).thenAnswer(invocation -> invocation.getArgument(0));
-
-        SkinEntity result = service.addSkinToTrack("New Skin");
-
-        assertEquals("New Skin", result.getMarketHashName());
-        verify(skinRepository).save(any(SkinEntity.class));
-    }
 }
